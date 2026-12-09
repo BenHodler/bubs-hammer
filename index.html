@@ -64,6 +64,12 @@
   .polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;filter:saturate(.95) contrast(1.02)}
   .polaroid figcaption{font-family:"Noteworthy","Bradley Hand","Segoe Print","Comic Sans MS",cursive;color:#3a1018;text-align:center;font-size:19px;margin-top:10px;line-height:1.1}
   .polaroid figcaption small{display:block;font-size:13px;opacity:.7;margin-top:3px}
+  /* opening screen: title up top, hammer + button low, so his face shows in the middle */
+  #gate{justify-content:space-between;padding-top:max(6vh,28px);padding-bottom:max(5vh,24px)}
+  #gate .gtop,#gate .gbot{display:flex;flex-direction:column;align-items:center}
+  #gate .hammer{width:170px;margin:0 0 20px}
+  #gate h1{font-size:clamp(28px,7.4vw,42px)}
+  #slides .s{background-position:center 22%}
   /* gate */
   .eyebrow{letter-spacing:.35em;font-size:12px;color:var(--dim);text-transform:uppercase;margin-bottom:18px}
   h1{font-size:clamp(30px,8vw,46px);line-height:1.1;font-weight:700;letter-spacing:.02em}
@@ -148,8 +154,11 @@
 
 <!-- 1. GATE -->
 <section id="gate" class="screen">
+  <div class="gtop">
   <div class="eyebrow">Texas A&amp;M · Class of '26</div>
   <h1>Only the <em>worthy</em><br>may enter.</h1>
+  </div>
+  <div class="gbot">
   <svg class="hammer" viewBox="0 0 200 175" aria-hidden="true">
     <g opacity=".7">
       <path d="M84 162 Q8 150 20 42" stroke="#c9a3a9" stroke-width="1.6" fill="none"/>
@@ -213,6 +222,7 @@
   </svg>
   <button class="btn" id="lift">Lift the hammer</button>
   <div class="fine">Turn it up, Bubs.</div>
+  </div>
 </section>
 
 <!-- 2. LETTER -->
