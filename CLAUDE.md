@@ -7,6 +7,9 @@ An NFC sticker inside a 3D-printed hammer keychain opens it. Live at https://ben
 ## Structure
 - `index.html`: the whole site (HTML + CSS + JS, no build step, no dependencies).
 - `sounds/`: every audio file, all mp3.
+- `pics/1-7.bin`: senior photos, AES-256-GCM encrypted (12-byte IV + ciphertext). The key is NOT in the repo.
+  It only lives in the NFC tag link after `#k=`. Without it the slideshow behind the opening screen is skipped.
+  Never commit the key or unencrypted photos.
 
 ## Page flow (don't break this)
 1. `#splash` "Tap to summon": first tap unlocks audio (iOS needs a gesture) and starts `intro-music.mp3` (loops).
@@ -28,8 +31,8 @@ An NFC sticker inside a 3D-printed hammer keychain opens it. Live at https://ben
    Alternate `pad` and `pad white` in a checkerboard so no two same-colored pads touch.
 4. Pads with no file show a "No clip yet" toast. `sad`, `yeah` and `sigh` have built-in synth fallbacks in `fallbacks`.
 
-## Pending
-- `whoop.mp3`: the Whoop! pad exists. Waiting on a "WHOOP!" recording from Kyle's sister. Just convert it to sounds/whoop.mp3.
+## Status
+All 12 pads have their sounds.
 
 ## Style
 Dark background (#0b0708), Aggie maroon (#5c0f1c / #8a1a2c), white. Georgia serif for text, Impact-style for the board.
