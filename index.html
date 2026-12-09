@@ -421,26 +421,38 @@
   }
 
   // ---------- intro music on the opening screen ----------
-  let music, musicGain;
+  // Loops the whole track, DJ slowdown included, with no gap: loop points are found in the decoded
+  // audio itself (first and last non-silent sample), so encoder padding never causes a hiccup.
+  let musicGain, musicSrc, musicEl;
   function musicStart() {
-    try {
-      const c = ac();
-      music = new Audio("sounds/intro-music.mp3"); music.loop = true; music.setAttribute("playsinline", "");
-      musicGain = c.createGain(); musicGain.gain.value = 0.0001;
-      c.createMediaElementSource(music).connect(musicGain).connect(c.destination);
-      // anchor the ramp at "now" so it actually fades (without the anchor it jumps straight to full)
-      const t0 = c.currentTime;
-      musicGain.gain.setValueAtTime(0.0001, t0);
-      musicGain.gain.setTargetAtTime(0.75, t0 + 0.15, 1.1);   // smooth swell, reaches full over ~4 s
-      music.play().catch(() => {});
-    } catch (e) {}
+    const c = ac();
+    musicGain = c.createGain(); musicGain.connect(c.destination);
+    const t0 = c.currentTime;
+    musicGain.gain.setValueAtTime(0.0001, t0);
+    musicGain.gain.setTargetAtTime(0.75, t0 + 0.15, 1.1);   // smooth swell, full in ~4 s
+    fetch("sounds/intro-music.mp3").then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(b => new Promise((res, rej) => c.decodeAudioData(b, res, rej)))
+      .then(buf => {
+        musicSrc = c.createBufferSource(); musicSrc.buffer = buf;
+        const d = buf.getChannelData(0), th = 0.003;
+        let a = 0; while (a < d.length && Math.abs(d[a]) < th) a++;
+        let z = d.length - 1; while (z > a && Math.abs(d[z]) < th) z--;
+        musicSrc.loop = true; musicSrc.loopStart = a / buf.sampleRate; musicSrc.loopEnd = (z + 1) / buf.sampleRate;
+        musicSrc.connect(musicGain); musicSrc.start(0, a / buf.sampleRate);
+      })
+      .catch(() => { // fallback (e.g. opened as a local file): plain looping audio
+        try {
+          musicEl = new Audio("sounds/intro-music.mp3"); musicEl.loop = true; musicEl.setAttribute("playsinline", "");
+          c.createMediaElementSource(musicEl).connect(musicGain); musicEl.play().catch(() => {});
+        } catch (e) {}
+      });
   }
   function musicStop() {
-    if (!music || !musicGain) return;
+    if (!musicGain) return;
     const c = ac(), t = c.currentTime;
     musicGain.gain.cancelScheduledValues(t); musicGain.gain.setValueAtTime(Math.max(musicGain.gain.value, 0.0001), t);
     musicGain.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
-    setTimeout(() => music.pause(), 1100);
+    setTimeout(() => { try { musicSrc && musicSrc.stop(); } catch (e) {} if (musicEl) musicEl.pause(); }, 1100);
   }
 
   $("#splash").addEventListener("click", () => {
