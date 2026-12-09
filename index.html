@@ -428,7 +428,11 @@
       music = new Audio("sounds/intro-music.mp3"); music.loop = true; music.setAttribute("playsinline", "");
       musicGain = c.createGain(); musicGain.gain.value = 0.0001;
       c.createMediaElementSource(music).connect(musicGain).connect(c.destination);
-      music.play().then(() => { const t = c.currentTime; musicGain.gain.exponentialRampToValueAtTime(0.75, t + 1.5); }).catch(() => {});
+      // anchor the ramp at "now" so it actually fades (without the anchor it jumps straight to full)
+      const t0 = c.currentTime;
+      musicGain.gain.setValueAtTime(0.0001, t0);
+      musicGain.gain.setTargetAtTime(0.75, t0 + 0.15, 1.1);   // smooth swell, reaches full over ~4 s
+      music.play().catch(() => {});
     } catch (e) {}
   }
   function musicStop() {
