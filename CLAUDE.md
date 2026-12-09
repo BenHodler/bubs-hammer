@@ -4,6 +4,9 @@ Graduation/birthday gift site for Kyle's little brother Tyler "Bubs" Stanton (Te
 An NFC sticker inside a 3D-printed hammer keychain opens it. Live at https://benhodler.github.io/bubs-hammer/
 (GitHub Pages, repo BenHodler/bubs-hammer, branch main, root). Pushing to main redeploys in ~1 min.
 
+## Before doing anything
+Run `git pull` first. Kyle sometimes uploads files directly on github.com, so the local copy can be behind.
+
 ## Structure
 - `index.html`: the whole site (HTML + CSS + JS, no build step, no dependencies).
 - `sounds/`: every audio file, all mp3.
