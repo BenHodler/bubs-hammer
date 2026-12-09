@@ -98,6 +98,8 @@
   }
   .pad .ico{font-size:28px}
   .pad .lbl{font-size:14px;line-height:1.05}
+  .pad.wide{grid-column:1/-1;aspect-ratio:auto;flex-direction:row;gap:12px;padding:18px}
+  .pad.wide .lbl{font-size:20px}
   .pad.white{background:linear-gradient(160deg,#ffffff,#d9d2cf);color:var(--maroon)}
   .pad:active,.pad.hit{transform:scale(.94);filter:brightness(1.25)}
   .back{margin-top:26px;background:none;border:none;color:var(--dim);font:inherit;font-size:14px;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:12px}
@@ -218,16 +220,18 @@
   <div class="grid">
     <button class="pad white" data-snd="war-hymn"><span class="ico">🎺</span><span class="lbl">War<br>Hymn</span></button>
     <button class="pad" data-snd="whoop"><span class="ico">🤠</span><span class="lbl">Whoop!</span></button>
-    <button class="pad white" data-snd="charge"><span class="ico">📯</span><span class="lbl">Charge!</span></button>
-    <button class="pad" data-snd="yeah"><span class="ico">🙌</span><span class="lbl">Yeahhh!</span></button>
-    <button class="pad white" data-snd="airhorn"><span class="ico">📢</span><span class="lbl">Air<br>Horn</span></button>
-    <button class="pad" data-snd="nooo"><span class="ico">😱</span><span class="lbl">Nooooo</span></button>
-    <button class="pad white" data-snd="sad"><span class="ico">🤦</span><span class="lbl">Epic<br>Fail</span></button>
-    <button class="pad" data-snd="sigh"><span class="ico">😮‍💨</span><span class="lbl">Crowd<br>Sigh</span></button>
-    <button class="pad white" data-snd="whistle"><span class="ico">🏈</span><span class="lbl">Ref<br>Whistle</span></button>
-    <button class="pad" data-snd="calltoarms"><span class="ico">⚔️</span><span class="lbl">Call to<br>Arms</span></button>
-    <button class="pad white" data-snd="crickets"><span class="ico">🦗</span><span class="lbl">Crickets</span></button>
+    <button class="pad white" data-snd="touchdown"><span class="ico">🏟️</span><span class="lbl">Touch-<br>down!</span></button>
+    <button class="pad" data-snd="charge"><span class="ico">📯</span><span class="lbl">Charge!</span></button>
+    <button class="pad white" data-snd="yeah"><span class="ico">🙌</span><span class="lbl">Yeahhh!</span></button>
+    <button class="pad" data-snd="airhorn"><span class="ico">📢</span><span class="lbl">Air<br>Horn</span></button>
+    <button class="pad white" data-snd="nooo"><span class="ico">😱</span><span class="lbl">Nooooo</span></button>
+    <button class="pad" data-snd="sad"><span class="ico">🤦</span><span class="lbl">Epic<br>Fail</span></button>
+    <button class="pad white" data-snd="sigh"><span class="ico">😮‍💨</span><span class="lbl">Crowd<br>Sigh</span></button>
+    <button class="pad" data-snd="whistle"><span class="ico">🏈</span><span class="lbl">Ref<br>Whistle</span></button>
+    <button class="pad white" data-snd="calltoarms"><span class="ico">⚔️</span><span class="lbl">Call to<br>Arms</span></button>
+    <button class="pad" data-snd="crickets"><span class="ico">🦗</span><span class="lbl">Crickets</span></button>
   </div>
+
   <button class="back" id="back">← Back to the letter</button>
 </section>
 
