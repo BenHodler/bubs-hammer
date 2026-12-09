@@ -10,8 +10,11 @@ Run `git pull` first. Kyle sometimes uploads files directly on github.com, so th
 ## Structure
 - `index.html`: the whole site (HTML + CSS + JS, no build step, no dependencies).
 - `sounds/`: every audio file, all mp3.
-- `pics/1-7.bin`: senior photos, AES-256-GCM encrypted (12-byte IV + ciphertext). The key is NOT in the repo.
-  It only lives in the NFC tag link after `#k=`. Without it the slideshow behind the opening screen is skipped.
+- `pics/`: photos, AES-256-GCM encrypted JPEGs (12-byte IV + ciphertext). The key is NOT in the repo.
+  It only lives in the NFC tag link after `#k=` (base64url). Without it, all photos are skipped and the rest still works.
+  - `1.bin`-`8.bin`: senior photos, slideshow behind `#gate` (crossfade every 5.2 s, stops on Lift the Hammer).
+    Count is `const PHOTOS = 8` in index.html; update it if you add or remove one.
+  - `us.bin`: the two brothers, shown as the `#polaroid` ("Big bro & Bubs / Kyle Field") at the end of `#letter`.
   Never commit the key or unencrypted photos.
 
 ## Page flow (don't break this)
